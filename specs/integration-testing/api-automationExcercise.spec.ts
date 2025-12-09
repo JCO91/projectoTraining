@@ -65,7 +65,21 @@ test.describe("API - Automation Excersice", () => {
       {}
     );
     await test.expect(response.status()).toBe(200);
-    const body = response.json();
+    const body = await response.json();
     console.log(body);
+  });
+
+  test("Verificar usuario", async ({ request }) => {
+    const response = await request.post(
+      "https://automationexercise.com/api/verifyLogin",
+      {
+        form: {
+          email: process.env.EMAIL ?? "",
+          password: process.env.PASSWORD ?? "",
+        },
+      }
+    );
+
+    console.log(await response.json());
   });
 });
